@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Combo Mới</title>
+</head>
+<body>
+<h1>Combo Mới</h1>
+<div th:if="${error}" style="color: red;" th:text="${error}"></div>
+
+<form th:action="@{/combo/save}" th:object="${combo}" method="post" enctype="multipart/form-data">
+    <label>Tên Combo: <input type="text" th:field="*{name}" required/></label><br/>
+
+    <label>Chọn món ăn:</label><br/>
+    <div th:each="food : ${availableFoods}">
+        <input type="checkbox" th:value="${food}" th:field="*{itemList}"/>
+        <label th:text="${food}"></label><br/>
+    </div>
+
+    <br/>
+    <label>Ảnh banner (Tối đa 10MB):</label><br/>
+    <input type="file" th:field="*{banner}"/><br/>
+
+    <button type="submit">Lưu Combo</button>
+</form>
+</body>
+</html>

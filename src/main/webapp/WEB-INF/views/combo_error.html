@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lỗi File Quá Lớn</title>
+</head>
+<body>
+<h1 style="color: red;">Lỗi Upload</h1>
+<p th:text="${errorMessage}">File quá lớn. Vui lòng chọn file dung lượng nhỏ hơn.</p>
+<a href="/combo/new">Thử Lại</a>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Combo</title>
+</head>
+<body>
+<h1>Danh Sách Combo</h1>
+
+<ul>
+    <li th:each="c : ${comboList}">
+        <strong th:text="${c.name}"></strong> - <span th:text="${c.itemList}"></span>
+    </li>
+</ul>
+
+<a href="/combo/new">Tạo Combo Mới</a>
+</body>
+</html>

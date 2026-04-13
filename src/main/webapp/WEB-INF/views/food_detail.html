@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết món ăn</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .success-msg { color: green; font-weight: bold; margin-bottom: 20px; }
+        .food-info { border: 1px solid #ddd; padding: 20px; max-width: 400px; border-radius: 5px; }
+        .food-info img { max-width: 100%; border: 1px solid #ccc; margin-top: 10px; }
+        .field { margin-bottom: 10px; }
+        .label { font-weight: bold; }
+        .actions { margin-top: 20px; }
+        .actions a { text-decoration: none; background: #007bff; color: white; padding: 8px 15px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <h2>Chi tiết món ăn</h2>
+
+    <div th:if="${success != null}" class="success-msg" th:text="${success}"></div>
+
+    <div class="food-info" th:if="${food != null}">
+        <div class="field">
+            <span class="label">Tên món:</span>
+            <span th:text="${food.name}"></span>
+        </div>
+        <div class="field">
+            <span class="label">Danh mục:</span>
+            <span th:text="${food.category}"></span>
+        </div>
+        <div class="field">
+            <span class="label">Giá (VNĐ):</span>
+            <span th:text="${food.price}"></span>
+        </div>
+        <div class="field">
+            <span class="label">Đường dẫn vật lý:</span>
+            <span th:text="${physicalPath}"></span>
+        </div>
+        <div class="field">
+            <span class="label">Hình ảnh:</span><br/>
+            <img th:src="@{${food.imagePath}}" alt="Food Image" />
+        </div>
+    </div>
+
+    <div th:if="${food == null}">
+        <p>Không tìm thấy món ăn.</p>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/foods/new}">Thêm món khác</a>
+        <a th:href="@{/foods}">Xem danh sách</a>
+    </div>
+
+</body>
+</html>
